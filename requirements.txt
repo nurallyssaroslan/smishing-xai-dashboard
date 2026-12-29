@@ -1,0 +1,7 @@
+streamlit==1.52.2
+altair>=5.0,<6
+scikit-learn==1.6.1
+pandas>=2.0,<3
+numpy>=1.26,<2.3
+scipy>=1.11,<1.16
+joblib>=1.3

@@ -1,0 +1,16 @@
+id,test,criterion,result,status
+V1,Probability reproduces saved experiment output,"max |P_dashboard − P_saved| < 1e-9 over 1,599 SMS",4.44e-16,PASS
+V2,Predicted label reproduces saved experiment output,"0 mismatches over 1,599 SMS",0 mismatches,PASS
+V3,Held-out performance reproduced,F1 = 0.9718 (Table 5.7),"F1 = 0.9718, recall = 0.9736, precision = 0.9700",PASS
+V4,SHAP additivity,base log-odds + Σ contributions = model log-odds,max error 1.1e-14,PASS
+V5,Explanation reproduces experiment records,all token contributions equal (344 explained SMS with at least one feature),344/344 identical; max diff 8.9e-16,PASS
+V6,Cue categories identical to thesis analysis,same category for every token shown,333/333 tokens identical,PASS
+V7,Deterministic output,two runs give identical explanation,identical,PASS
+V8,Edge case: SMS with no known words,no crash; empty token table; explanatory summary,5 such SMS handled,PASS
+V9,Edge case: very short SMS (≤ 3 words),explanation returned without error,31 SMS handled,PASS
+V10,Edge case: PHONE flag without phone token in text,phone indicator still appears as 'phone number',2 SMS handled,PASS
+V11,Explanation summary content (sample 243),"names predicted label, probability and cue types","Predicted SMISHING with P(smishing) = 1.00. Main evidence for smishing: 'phone number' (Structural Indicator), 'award' (…",PASS
+V12,Response time,< 0.5 s per explanation,1.1 ms per SMS,PASS
+V13,Free-text preprocessing matches the dataset,"raw text -> same cleaned text and URL/EMAIL/PHONE flags for all 1,599 test SMS",cleaned text 1599/1599; flags 1599/1599,PASS
+V14,Typed SMS = selected test SMS,same probability and same top-10 tokens when a test SMS is typed in,max diff 0.0e+00; tokens identical 1599/1599,PASS
+V15,Free-text edge cases,empty text and unknown words handled; a bare link is detected as URL,empty: 0 features; unknown: 0; link: URL=1,PASS
